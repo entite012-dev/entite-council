@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<script>if(location.protocol==='file:'){const page=location.pathname.split('/').pop()||'index.html';location.replace('http://localhost:8765/'+page+location.search)}</script>
+<title>ENTITE — The Council</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:dark;--ink:#d8d4cc;--muted:#96938d;--blood:#9b9994;--gold:#c5c1b8;--line:#56534e;--night:#050505;--panel:#101010;--paper:#e7e3da;--serif:Georgia,"Times New Roman",serif;--mono:"Liberation Mono","Courier New",monospace}
+  *{box-sizing:border-box}
+  html{min-height:100%;background:var(--night);scrollbar-color:#777 var(--night);scrollbar-width:thin}
+  body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--mono);background:#050505;overflow-x:hidden}
+  body:before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.1;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.12) 4px,transparent 5px);mix-blend-mode:screen}
+  body:after{content:"";position:fixed;inset:0;z-index:19;pointer-events:none;opacity:.06;filter:grayscale(1);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");background-size:180px 180px;background-repeat:repeat}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(1%,-1%)}50%{transform:translate(-1%,1%)}75%{transform:translate(1%,1%)}100%{transform:translate(-1%,-1%)}}
+  .wrap{width:min(1240px,calc(100% - 36px));min-height:100vh;margin:auto;position:relative;z-index:1;padding:0 28px;border-left:1px solid #47443f;border-right:1px solid #47443f;background:linear-gradient(90deg,rgba(255,255,255,.018),transparent 12%,transparent 88%,rgba(255,255,255,.018));box-shadow:0 0 80px #000}
+  header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(220,216,208,.24);font-size:10px;letter-spacing:.18em;color:#bbb8b1}
+  .brand{display:flex;align-items:center;gap:12px}.sigil{width:24px;height:24px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:16px var(--serif);transform:rotate(45deg)}.sigil span{transform:rotate(-45deg)}
+  .top-right{display:flex;gap:12px;align-items:center}.signal{color:#b2b0ab}.signal:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c7c4be;margin:0 8px 1px 0;box-shadow:0 0 9px #aaa}
+  .sound-toggle,.edit-toggle{border:1px solid var(--line);background:#080808;color:#d0ccc4;padding:9px 11px;font:10px var(--mono);letter-spacing:.11em;cursor:pointer;min-height:40px}.sound-toggle:hover,.edit-toggle:hover{border-color:var(--gold);color:var(--paper)}
+  main{padding:45px 0 30px}.intro{text-align:center;margin:0 auto 12px;max-width:800px;padding:0 10px 20px;position:relative}.eyebrow{font-size:9px;letter-spacing:.34em;color:#aaa7a0;margin:0 0 15px}.intro h1{font:clamp(56px,10vw,105px)/.91 "UnifrakturMaguntia","Old English Text MT",fantasy,var(--serif);font-weight:400;letter-spacing:.01em;text-transform:none;margin:0;color:var(--paper);text-shadow:1px 1px #777,2px 2px #111,0 0 26px #000}.intro p{font-size:10px;line-height:1.8;letter-spacing:.13em;color:#aaa69e;margin:13px 0 0}.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:17px;color:#ccc9c1;font:11px var(--serif)}.rule:before,.rule:after{content:"";height:1px;width:76px;background:linear-gradient(90deg,transparent,#aaa69e)}.rule:after{transform:scaleX(-1)}
+  .council{position:relative;display:block;isolation:isolate;width:100%;max-width:1080px;height:clamp(650px,49vw,720px);margin:0 auto 20px;overflow:visible}
+  .council:before{content:"";position:absolute;right:7%;top:5%;width:46px;height:104px;z-index:0;border-radius:45% 45% 8px 8px;background:linear-gradient(90deg,#55534f,#d0cdc6 28%,#f1eee7 50%,#aaa7a0 74%,#484641);box-shadow:0 0 46px rgba(255,255,255,.13);opacity:.52}
+  .council:after{content:"";position:absolute;right:calc(7% + 14px);top:8px;width:18px;height:32px;z-index:0;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 70%,#fff 0 12%,#d4d1ca 38%,transparent 72%);filter:blur(1px);opacity:.62}
+  .card{--tone:#d8d5ce;position:absolute;left:0;top:0;width:clamp(160px,19.5vw,224px);min-width:0;padding:0;border:1px solid #aaa69f;background:#080808;color:var(--paper);text-align:left;cursor:pointer;overflow:hidden;aspect-ratio:.68;box-shadow:3px 5px 0 rgba(255,255,255,.08),8px 12px 24px rgba(0,0,0,.85);transition:transform .25s,border-color .25s,box-shadow .25s;isolation:isolate;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--tilt,0deg));filter:grayscale(1)}
+  .card:hover,.card:focus-visible{transform:translate(var(--dx,0),calc(var(--dy,0) - 10px)) rotate(calc(var(--tilt,0deg) + 2deg)) scale(1.035);border-color:#fff;box-shadow:4px 8px 0 rgba(255,255,255,.12),12px 20px 35px #000;outline:1px dashed #fff;outline-offset:4px;z-index:20;animation:card-glitch .42s steps(2,end) 2}
+  .card:nth-child(1){left:3%;top:8%;--tilt:-10deg;--dx:-2px;--dy:4px;z-index:2}.card:nth-child(2){left:14%;top:47%;--tilt:-7deg;--dx:0px;--dy:0px;z-index:4}.card:nth-child(3){left:38%;top:3%;--tilt:5deg;--dx:0px;--dy:0px;z-index:1}.card:nth-child(4){left:32%;top:30%;--tilt:-5deg;--dx:0px;--dy:0px;z-index:8}.card:nth-child(5){left:67%;top:21%;--tilt:10deg;--dx:0px;--dy:0px;z-index:3}.card:nth-child(6){left:55%;top:47%;--tilt:7deg;--dx:0px;--dy:0px;z-index:5}
+  @keyframes card-glitch{0%,100%{filter:grayscale(1);clip-path:inset(0)}25%{filter:grayscale(1) contrast(2);clip-path:inset(2% 0 1% 0)}50%{filter:grayscale(1) brightness(1.35);clip-path:inset(0 1% 2% 0)}75%{filter:grayscale(1) contrast(1.7);clip-path:inset(1% 0 0 1%)}}
+  .card:before{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--tone),transparent 28%);z-index:2;pointer-events:none}
+  .card:after{content:"";position:absolute;inset:9px;z-index:-1;opacity:.38;background:repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,255,255,.06) 8px,transparent 9px),repeating-linear-gradient(135deg,transparent 0 17px,rgba(255,255,255,.025) 18px 19px),linear-gradient(160deg,#252525,#080808 68%)}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.74;filter:grayscale(1) contrast(1.42) brightness(.78);image-rendering:pixelated;z-index:-1;transition:filter .2s,opacity .2s}
+  .card:hover img,.card:focus-visible img{opacity:.9;filter:grayscale(1) contrast(1.8) brightness(.9)}
+  .card-inner{position:absolute;inset:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:13px 7px 17px}
+  .card-inner:after{content:"";position:absolute;inset:-15px;z-index:3;pointer-events:none;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(255,255,255,.25) 14px,transparent 16px);mix-blend-mode:screen}
+  .card:hover .card-inner:after,.card:focus-visible .card-inner:after{opacity:.48;animation:scan-glitch .16s steps(2,end) infinite}
+  @keyframes scan-glitch{0%{transform:translateX(-2px);clip-path:inset(13% 0 72%)}50%{transform:translateX(3px);clip-path:inset(54% 0 31%)}100%{transform:translateX(-1px);clip-path:inset(81% 0 8%)}}
+  .card-serial{align-self:stretch;display:flex;justify-content:space-between;color:#bdbab3;font-size:8px;letter-spacing:.14em;text-shadow:0 1px 4px #000}
+  .card-glyph{font:clamp(54px,8vw,90px)/1 var(--serif);color:var(--tone);text-shadow:2px 2px #000,0 0 18px #999;margin:auto 0;position:relative}
+  .card-glyph:after{content:"";position:absolute;width:118%;height:1px;background:linear-gradient(90deg,transparent,var(--tone),transparent);left:-9%;bottom:-17px;opacity:.7}
+  .card-name{font:clamp(15px,1.8vw,20px)/1.1 var(--serif);text-transform:uppercase;letter-spacing:.12em;color:#f0ede6;text-shadow:0 2px 8px #000}
+  .card-hint{font-size:7px;letter-spacing:.17em;color:#c0bcb4;margin-top:8px;text-shadow:0 1px 5px #000}
+  .card--emperor{--tone:#f0eee8}.card--strength{--tone:#b9b8b3}.card--time{--tone:#d0cec7}.card--honored{--tone:#e2dfd7}.card--star{--tone:#a8a8a8}.card--king{--tone:#d1cfc8}
+  footer{border-top:1px solid rgba(220,216,208,.24);padding:17px 0 25px;display:flex;justify-content:space-between;color:#99968f;font-size:9px;letter-spacing:.14em}
+  .overlay{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}.overlay.open{display:flex}
+  .dialog{position:relative;width:min(760px,100%);max-height:min(88vh,800px);overflow:auto;background:linear-gradient(145deg,#171717,#090909 68%);border:1px solid #85817a;box-shadow:0 22px 90px #000;display:grid;grid-template-columns:minmax(170px,.72fr) 1.3fr}
+  .dialog-art{min-height:390px;position:relative;overflow:hidden;border-right:1px solid #4d4a45;background:repeating-linear-gradient(0deg,#151515 0 3px,#101010 4px 5px)}.dialog-art:before{content:"";position:absolute;inset:12px;border:1px solid #8c8982;opacity:.7}.dialog-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:grayscale(1) contrast(1.3)}.dialog-sigil{position:absolute;inset:0;display:grid;place-items:center;font:120px var(--serif);color:#c5c1b8;text-shadow:2px 2px #111}
+  .dialog-copy{padding:34px 36px 30px}.dialog-kicker{font-size:9px;letter-spacing:.25em;color:var(--gold)}.dialog-copy h2{font:clamp(30px,5vw,44px)/1.05 var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.07em;margin:12px 0 10px}.dialog-desc{font-size:11px;line-height:1.75;color:#aaa69f;margin:0 0 23px}.fields{display:grid;gap:16px}.field label{display:block;text-transform:uppercase;color:#c2beb6;font-size:9px;letter-spacing:.17em;margin-bottom:7px}.field-content{min-height:40px;border-bottom:1px solid #514e49;padding:5px 0 9px;font:14px/1.55 var(--serif);color:#ddd9d1;outline:none;white-space:pre-wrap}.field-content:empty:before{content:attr(data-placeholder);color:#77736d;font:11px/1.5 var(--mono);letter-spacing:.03em}.editing .field-content{border-bottom-color:#aaa69f;cursor:text}.editing .field-content:focus{border-bottom-color:#eee}.dialog-actions{display:flex;align-items:center;gap:10px;margin-top:26px}.close,.play-sound{border:1px solid #5d5a55;background:#0a0a0a;color:#ddd9d1;padding:11px 14px;font:10px var(--mono);letter-spacing:.13em;cursor:pointer;min-height:42px}.close:hover,.play-sound:hover{border-color:#eee}.play-sound{color:#c5c1b8}.sound-note{font-size:9px;color:#8f8b84;line-height:1.5}
+  .edit-note{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;background:#171717;border:1px solid #77736d;color:#dedad2;font-size:10px;padding:11px 15px;letter-spacing:.08em;display:none;max-width:calc(100% - 24px);text-align:center}.edit-note.show{display:block}
+  @media(max-width:680px){header{height:66px}.top-right{gap:6px}.signal{display:none}.brand{font-size:8px;gap:8px}.wrap{width:calc(100% - 20px);padding:0 14px}main{padding:26px 0 18px}.intro{margin-bottom:0;padding-bottom:10px}.intro h1{font-size:clamp(52px,13vw,76px)}.intro p{font-size:9px} .council{height:clamp(590px,95vw,740px);width:100%;margin-top:4px}.card{width:clamp(128px,37vw,155px)}.card:nth-child(1){left:0%;top:1%;--tilt:-8deg;z-index:3}.card:nth-child(2){left:3%;top:32%;--tilt:-6deg;z-index:4}.card:nth-child(3){left:47%;top:3%;--tilt:5deg;z-index:2}.card:nth-child(4){left:47%;top:34%;--tilt:-4deg;z-index:6}.card:nth-child(5){left:0%;top:65%;--tilt:7deg;z-index:2}.card:nth-child(6){left:47%;top:63%;--tilt:6deg;z-index:4}.card-inner{inset:8px;padding:9px 4px 11px}.card-glyph{font-size:52px}.card-name{font-size:13px;letter-spacing:.08em}.card-hint{font-size:6px;letter-spacing:.12em}.card:before{inset:5px}.dialog{grid-template-columns:1fr;max-width:460px}.dialog-art{min-height:190px;max-height:220px;border-right:0;border-bottom:1px solid #4d4a45}.dialog-sigil{font-size:82px}.dialog-copy{padding:24px 22px}.fields{gap:12px}footer{font-size:8px;gap:10px;flex-wrap:wrap}}
+  @media(max-width:380px){.brand>span:last-child{display:none}.top-right{gap:5px}.edit-toggle,.sound-toggle{padding:7px;font-size:8px}.card{width:clamp(122px,38vw,140px)}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="sigil"><span>✦</span></span><span>ENTITE / THE INNER COURT</span></div>
+    <div class="top-right"><span class="signal">SIGNAL: UNSTABLE</span><button id="editToggle" class="edit-toggle" type="button">EDIT PROFILE</button><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true">SOUND: ON</button></div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="main-title">
+      <p class="eyebrow">A PRIVATE AUDIENCE · SIX SEATS · ONE NAME</p>
+      <h1 id="main-title">The Council</h1>
+      <p>Enter by choosing a card.<br>Each presence guards a different part of <span style="color:#e3dfd7">ENTITE</span>.</p>
+      <div class="rule">✦</div>
+    </section>
+    <section class="council" aria-label="Choose a council card">
+      <button class="card card--emperor" data-card="emperor" type="button" aria-label="Open The Emperor">
+        <img src="the card/249a30ad2382ff978e27c2c5772437f1.jpg" alt="" onerror="this.style.display='none'">
+        <span class="card-inner"><span class="card-serial"><span>IV</span><span>THE THRONE</span></span><span class="card-glyph">♜</span><span><span class="card-name">The Emperor</span><span class="card-hint">NAME · PROFILE · PURPOSE</span></span></span>
+      </button>
+      <button class="card card--strength" data-card="strength" type="button" aria-label="Open Strength">
+        <img src="the card/ea07e893f770d9510cdc63af5dc8f72f.jpg" alt="" onerror="this.style.display='none'">
+        <span class="card-inner"><span class="card-serial"><span>VIII</span><span>THE WILL</span></span><span class="card-glyph">♌</span><span><span class="card-name">Strength</span><span class="card-hint">SKILLS · ABILITIES</span></span></span>
+      </button>
+      <button class="card card--time" data-card="time" type="button" aria-label="Open Time">
+        <img src="the card/cd7004a59b6f6679b8618f7bbcd06705.jpg" alt="" onerror="this.style.display='none'">
+        <span class="card-inner"><span class="card-serial"><span>X</span><span>THE HOUR</span></span><span class="card-glyph">⌛</span><span><span class="card-name">Time</span><span class="card-hint">WORK · EXPERIENCE</span></span></span>
+      </button>
+      <button class="card card--honored" data-card="honored-one" type="button" aria-label="Open The Honored One">
+        <img src="the card/145ce0b75f2e44d07631419484dd6e4c.jpg" alt="" onerror="this.style.display='none'">
+        <span class="card-inner"><span class="card-serial"><span>XI</span><span>THE HONORED</span></span><span class="card-glyph">☼</span><span><span class="card-name">The Honored One</span><span class="card-hint">VALUES · WHAT I BRING</span></span></span>
+      </button>
+      <button class="card card--star" data-card="the-star" type="button" aria-label="Open The Star">
+        <img src="the card/62efaf582e01e1446cafde3408b3758e.jpg" alt="" onerror="this.style.display='none'">
+        <span class="card-inner"><span class="card-serial"><span>XVII</span><span>THE DISTANT LIGHT</span></span><span class="card-glyph">✶</span><span><span class="card-name">The Star</span><span class="card-hint">PROJECTS · WORKS</span></span></span>
+      </button>
+      <button class="card card--king" data-card="king-of-stars" type="button" aria-label="Open The King of the Stars">
+        <img src="the card/4671971cee15b779598c1c271056e35e.jpg" alt="" onerror="this.style.display='none'">
+        <span class="card-inner"><span class="card-serial"><span>XXI</span><span>THE CROWN OF STARS</span></span><span class="card-glyph">♛</span><span><span class="card-name">King of the Stars</span><span class="card-hint">THE GREAT WORK</span></span></span>
+      </button>
+    </section>
+  </main>
+  <footer><span>ENTITE · THE COUNCIL</span><span>BEST VIEWED IN THE DARK</span><span>EST. UNKNOWN</span></footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog" id="dialog">
+    <div class="dialog-art"><img id="dialogImg" src="" alt="" hidden><div id="dialogSigil" class="dialog-sigil" aria-hidden="true">✦</div></div>
+    <div class="dialog-copy">
+      <div id="dialogKicker" class="dialog-kicker">COUNCIL RECORD</div>
+      <h2 id="dialogTitle">The Emperor</h2>
+      <p id="dialogDesc" class="dialog-desc"></p>
+      <div id="fields" class="fields"></div>
+      <div class="dialog-actions"><button id="playSound" class="play-sound" type="button">◖ PLAY CARD SOUND</button><button id="closeDialog" class="close" type="button">RETURN TO COUNCIL</button></div>
+      <p id="soundNote" class="sound-note">Sound begins only after you open a card. Use SOUND: OFF to mute.</p>
+    </div>
+  </div>
+</div>
+<div class="edit-note" id="editNote">Edit mode is on. Click a blank field and type; changes save in this browser.</div>
+
+<script>
+(() => {
+  // Add your own words later in the page using EDIT PROFILE.
+  // Put the supplied card art and sounds in ./the card/ (see README.txt).
+  const records = {
+    emperor: {title:"The Emperor", desc:"The name behind the throne.", glyph:"♜", fields:[["WHAT I DO", "Your role, craft, or calling"],["ABOUT ME", "A short introduction"],["LINKS", "Website · social · contact"]], sound:"the card/dragon-studio-creepy-ghost-whisper-410564.mp3", image:"the card/249a30ad2382ff978e27c2c5772437f1.jpg", notes:[220,329.63,440]},
+    strength: {title:"Strength", desc:"The abilities forged through practice.", glyph:"♌", fields:[["SKILLS", "Skills and tools"],["STRENGTHS", "What you do especially well"]], sound:"the card/universfield-creepy-fall-329227.mp3", image:"the card/ea07e893f770d9510cdc63af5dc8f72f.jpg", notes:[196,293.66,392]},
+    time: {title:"Time", desc:"The work that shaped the path.", glyph:"⌛", fields:[["EXPERIENCE", "Role · place · dates"],["WHAT I DID", "Responsibilities or results"]], sound:"the card/freesound_community-creepy-moan-70618.mp3", image:"the card/cd7004a59b6f6679b8618f7bbcd06705.jpg", notes:[174.61,261.63,349.23]},
+    "honored-one": {title:"The Honored One", desc:"The qualities others remember.", glyph:"☼", fields:[["WHAT I BRING", "Your best qualities"],["WHAT MATTERS", "Values, principles, or recognition"]], sound:"the card/dragon-studio-creepy-ghost-whisper-410564.mp3", image:"the card/145ce0b75f2e44d07631419484dd6e4c.jpg", notes:[233.08,349.23,466.16]},
+    "the-star": {title:"The Star", desc:"Small lights from the things you have made.", glyph:"✶", fields:[["PROJECTS", "Project name · short description"],["MORE WORK", "Links or additional projects"]], sound:"the card/universfield-creepy-fall-329227.mp3", image:"the card/62efaf582e01e1446cafde3408b3758e.jpg", notes:[207.65,311.13,415.3]},
+    "king-of-stars": {title:"King of the Stars", desc:"The great work at the center of your constellation.", glyph:"♛", fields:[["MAIN PROJECT", "Name of your biggest project"],["THE STORY", "What it is, why it matters, and your part"]], sound:"the card/freesound_community-creepy-moan-70618.mp3", image:"the card/4671971cee15b779598c1c271056e35e.jpg", notes:[164.81,246.94,329.63]}
+  };
+  const overlay=document.getElementById('overlay'), dialog=document.getElementById('dialog'), fieldsEl=document.getElementById('fields');
+  const img=document.getElementById('dialogImg'), sigil=document.getElementById('dialogSigil');
+  let active=null, audio=null, soundOn=true, editing=false, audioContext=null;
+  const saved=JSON.parse(localStorage.getItem('entite-council-content')||'{}');
+  function stopAudio(){if(audio){audio.pause();audio.currentTime=0;audio=null} if(audioContext){audioContext.close().catch(()=>{});audioContext=null}}
+  function fallbackChime(notes){try{audioContext=new (window.AudioContext||window.webkitAudioContext)();const ctx=audioContext, now=ctx.currentTime;notes.forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=i===0?'sine':'triangle';osc.frequency.value=freq;gain.gain.setValueAtTime(0,now+i*.16);gain.gain.linearRampToValueAtTime(i===0?.08:.035,now+i*.16+.03);gain.gain.exponentialRampToValueAtTime(.001,now+i*.16+1.65);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.16);osc.stop(now+i*.16+1.7)})}catch(e){}}
+  function play(record){stopAudio();if(!soundOn)return;audio=new Audio(record.sound);audio.volume=.68;audio.play().catch(()=>{audio=null;fallbackChime(record.notes)})}
+  function saveEditable(){const values={};document.querySelectorAll('.field-content').forEach(el=>values[el.dataset.key]=el.innerText.trim());localStorage.setItem('entite-council-content',JSON.stringify(values))}
+  function openCard(key){active=records[key];if(!active)return;document.getElementById('dialogTitle').textContent=active.title;document.getElementById('dialogDesc').textContent=active.desc;document.getElementById('dialogKicker').textContent='COUNCIL RECORD · '+key.toUpperCase().replaceAll('-',' ');sigil.textContent=active.glyph;img.src=active.image;img.hidden=false;img.onerror=()=>{img.hidden=true};fieldsEl.replaceChildren();active.fields.forEach(([label,placeholder],i)=>{const wrap=document.createElement('div');wrap.className='field';const lab=document.createElement('label');lab.textContent=label;const content=document.createElement('div');content.className='field-content';content.contentEditable=editing?'true':'false';content.dataset.key=key+'-'+i;content.dataset.placeholder=placeholder;content.setAttribute('aria-label',label);content.textContent=saved[content.dataset.key]||'';content.addEventListener('input',saveEditable);wrap.append(lab,content);fieldsEl.append(wrap)});dialog.classList.toggle('editing',editing);overlay.classList.add('open');document.body.style.overflow='hidden';document.getElementById('closeDialog').focus();play(active)}
+  function closeCard(){overlay.classList.remove('open');document.body.style.overflow='';stopAudio();active=null}
+  document.querySelectorAll('.card').forEach(btn=>btn.addEventListener('click',()=>{if(editing){openCard(btn.dataset.card);return}location.href='chat.html?channel='+encodeURIComponent(btn.dataset.card)}));
+  document.getElementById('closeDialog').addEventListener('click',closeCard);
+  document.getElementById('playSound').addEventListener('click',()=>active&&play(active));
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeCard()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeCard()});
+  document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent='SOUND: '+(soundOn?'ON':'OFF');e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(!soundOn)stopAudio()});
+  document.getElementById('editToggle').addEventListener('click',e=>{editing=!editing;e.currentTarget.textContent=editing?'DONE EDITING':'EDIT PROFILE';document.getElementById('editNote').classList.toggle('show',editing);if(active){const key=Object.keys(records).find(k=>records[k]===active);openCard(key)}if(!editing)saveEditable()});
+})();
+</script>
+</body>
+</html>

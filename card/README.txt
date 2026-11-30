@@ -1,0 +1,1 @@
+Card assets are kept in the sibling folder "../the card/". The main page references those existing files directly; see ../README.txt for the card-to-image mapping. This legacy folder is only here to document the relocated assets.
